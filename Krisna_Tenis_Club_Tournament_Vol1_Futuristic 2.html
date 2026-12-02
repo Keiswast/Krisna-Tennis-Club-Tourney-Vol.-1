@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Krisna Tenis Club Tournament Vol. 1</title>
+<style>
+:root{--bg:#06111c;--panel:#0c1e2c;--panel2:#102839;--line:#235064;--cyan:#54f5d2;--lime:#d7ff56;--text:#effcff;--muted:#9bbac7;--red:#ff7088}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% 0%,#123a47 0,transparent 38%),linear-gradient(145deg,#040b13,#081a29 55%,#06121d);color:var(--text);font:15px/1.45 system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
+.wrap{max-width:1120px;margin:auto;padding:20px}
+header{position:relative;overflow:hidden;border:1px solid #2a6873;border-radius:22px;padding:26px;background:linear-gradient(110deg,rgba(7,42,54,.96),rgba(10,27,48,.94));box-shadow:0 0 40px #00e5b41a}
+header:after{content:"";position:absolute;width:260px;height:260px;border:1px solid #5cf5d233;border-radius:50%;right:-60px;top:-110px;box-shadow:0 0 0 25px #5cf5d20a,0 0 0 55px #5cf5d208}
+.kicker{font-size:11px;letter-spacing:3px;font-weight:900;color:var(--cyan)}h1{font-size:clamp(25px,5vw,44px);line-height:1.05;margin:10px 0 8px;font-weight:950;letter-spacing:-1px}h1 span{color:var(--lime)}.subtitle{color:var(--muted);font-size:13px}
+.metrics{display:flex;gap:9px;flex-wrap:wrap;margin-top:18px}.metric{border:1px solid #2a5264;background:#071723b8;border-radius:10px;padding:8px 12px;font-size:12px;color:#c9e7ef}.metric b{color:var(--lime);font-size:16px;margin-right:5px}
+section{margin-top:16px;background:linear-gradient(145deg,#0c1d2b,#091724);border:1px solid #1e4054;border-radius:17px;padding:16px;box-shadow:0 12px 32px #0002}
+.section-head{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-bottom:12px;flex-wrap:wrap}h2{font-size:15px;letter-spacing:1px;margin:0;color:var(--cyan)}.hint{font-size:11px;color:var(--muted)}
+.players{display:grid;grid-template-columns:1fr 1fr;gap:14px}.level{border:1px solid #24495b;border-radius:12px;padding:12px;background:#081622}.level h3{font-size:12px;letter-spacing:1px;margin:0 0 10px}.level.a h3{color:var(--lime)}.level.b h3{color:var(--cyan)}.inputs{display:grid;grid-template-columns:1fr 1fr;gap:7px}.inputs input,.score input{width:100%;background:#06111b;color:white;border:1px solid #31556a;border-radius:8px;padding:10px;font:inherit;font-size:13px;min-width:0}.inputs input:focus,.score input:focus{outline:2px solid #54f5d288;border-color:var(--cyan)}
+.actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:14px}button{cursor:pointer;border:0;border-radius:9px;padding:11px 15px;font-weight:850;font-size:12px;letter-spacing:.4px;transition:transform .12s,filter .12s}button:hover{filter:brightness(1.12);transform:translateY(-1px)}button:active{transform:translateY(0)}.primary{background:var(--cyan);color:#03232a}.secondary{background:#19384b;color:#e8faff;border:1px solid #31586c}.warn{background:#3c2636;color:#ffdbe3;border:1px solid #714154}.status{min-height:18px;margin-top:10px;color:var(--lime);font-size:12px}
+.rounds{display:grid;grid-template-columns:1fr 1fr;gap:12px}.round{border:1px solid #24485c;border-radius:12px;overflow:hidden;background:#071521}.round-title{padding:11px 13px;background:linear-gradient(90deg,#123348,#10273a);color:var(--lime);font-size:12px;font-weight:900;letter-spacing:1px}.match{padding:12px;border-top:1px solid #1b3548}.match-top{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:center}.team{text-align:center;font-size:12px;line-height:1.55;overflow-wrap:anywhere}.vs{color:#7597a9;font-size:10px;font-weight:900}.score{display:flex;align-items:center;gap:5px;margin-top:9px;justify-content:center}.score input{width:54px;text-align:center;padding:8px 4px;font-weight:800}.score span{color:var(--muted)}.match-label{text-align:center;color:#7c9eaf;font-size:10px;margin-top:5px}
+.table-scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;min-width:500px;font-size:12px}th,td{padding:10px 8px;text-align:center;border-bottom:1px solid #1d384a}th{color:var(--cyan);font-size:10px;letter-spacing:.8px}td:nth-child(2){text-align:left;font-weight:700}tr:first-child td:first-child{color:var(--lime);font-weight:900}.pill{display:inline-block;padding:3px 7px;border-radius:5px;background:#173649;color:#bfeeff;font-size:10px}
+footer{color:#7897a8;font-size:11px;text-align:center;padding:18px 5px}.hidden{display:none!important}
+@media(max-width:700px){.wrap{padding:10px}.players,.rounds{grid-template-columns:1fr}header{padding:20px}.match-top{gap:4px}.score input{width:43px}.section-head{align-items:flex-start}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+ <div class="kicker">KTC • CLUB SERIES • VOL. 01</div>
+ <h1>KRISNA TENIS CLUB<br><span>TOURNAMENT</span></h1>
+ <div class="subtitle">DOUBLES MIX • LEVEL A × LEVEL B • ROTATING PARTNERS</div>
+ <div class="metrics"><div class="metric"><b>12</b> Pemain</div><div class="metric"><b>4</b> Ronde</div><div class="metric"><b>12</b> Match</div><div class="metric"><b>48</b> Player-match</div></div>
+</header>
+
+<section>
+ <div class="section-head"><h2>01 / PLAYER ROSTER</h2><span class="hint">Ubah nama pemain sebelum membuat jadwal</span></div>
+ <div class="players">
+  <div class="level a"><h3>◆ LEVEL A — 6 PLAYERS</h3><div class="inputs" id="inputsA"></div></div>
+  <div class="level b"><h3>◆ LEVEL B — 6 PLAYERS</h3><div class="inputs" id="inputsB"></div></div>
+ </div>
+ <div class="actions">
+  <button class="primary" id="generate">⚡ BUAT / ACAK JADWAL</button>
+  <button class="secondary" id="backup">⇩ BACKUP DATA</button>
+  <button class="secondary" id="importBtn">⇧ IMPORT DATA</button>
+  <button class="warn" id="clearScores">RESET SKOR</button>
+  <input type="file" id="importFile" accept=".json,application/json" class="hidden">
+ </div>
+ <div class="status" id="status" aria-live="polite">Data tersimpan otomatis di browser ini.</div>
+</section>
+
+<section>
+ <div class="section-head"><h2>02 / MATCH SCHEDULE</h2><span class="hint">Masukkan skor untuk memperbarui klasemen</span></div>
+ <div id="schedule" class="rounds"><div class="hint">Klik “BUAT / ACAK JADWAL” untuk membuat jadwal pertandingan.</div></div>
+</section>
+
+<section>
+ <div class="section-head"><h2>03 / INDIVIDUAL STANDINGS</h2><span class="hint">Urutan: menang, selisih game, game menang</span></div>
+ <div class="table-scroll"><table><thead><tr><th>POS</th><th>PEMAIN</th><th>LEVEL</th><th>MP</th><th>W</th><th>L</th><th>GF</th><th>GA</th><th>GD</th></tr></thead><tbody id="standings"><tr><td colspan="9">Jadwal belum dibuat</td></tr></tbody></table></div>
+</section>
+<footer>KTC TOURNAMENT VOL. 1 • SAVE DATA ENABLED • BACKUP JSON DISARANKAN</footer>
+</div>
+<script>
+(()=> {
+const $=id=>document.getElementById(id),KEY='KTC_Tournament_Vol1_Futuristic_v1';
+let data={a:Array.from({length:6},(_,i)=>`Pemain A${i+1}`),b:Array.from({length:6},(_,i)=>`Pemain B${i+1}`),schedule:null,scores:{}};
+function say(t){$('status').textContent=t}
+function persist(){try{localStorage.setItem(KEY,JSON.stringify(data));say('✓ Data tersimpan otomatis di browser.')}catch(e){say('Penyimpanan browser tidak tersedia. Silakan gunakan BACKUP DATA.')}}
+function restore(){try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s&&Array.isArray(s.a)&&Array.isArray(s.b))data=s}catch(e){}}
+function drawNames(){['a','b'].forEach(k=>{const box=$(k==='a'?'inputsA':'inputsB');box.innerHTML='';data[k].forEach((name,i)=>{const inp=document.createElement('input');inp.value=name;inp.placeholder=`Pemain ${k.toUpperCase()}${i+1}`;inp.setAttribute('aria-label',`Nama pemain level ${k.toUpperCase()} ${i+1}`);inp.addEventListener('input',()=>{data[k][i]=inp.value;persist();drawStandings()});box.appendChild(inp)})})}
+function shuffle(arr){for(let i=arr.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[arr[i],arr[j]]=[arr[j],arr[i]]}return arr}
+function createSchedule(){
+ // Four rounds of distinct A-vs-A slot pairings; B partner rotates by round.
+ const rounds=[[[0,5],[1,4],[2,3]],[[0,4],[5,3],[1,2]],[[0,3],[4,2],[5,1]],[[0,2],[3,1],[4,5]]];
+ const a=shuffle([0,1,2,3,4,5]),b=shuffle([0,1,2,3,4,5]);
+ // Randomly relabel both levels while preserving a valid balanced round-robin pattern.
+ const list=[];
+ rounds.forEach((pairs,r)=>pairs.forEach((pair,m)=>{
+  const i=a[pair[0]],j=a[pair[1]],bi=b[(pair[0]+r)%6],bj=b[(pair[1]+r)%6];
+  list.push({id:`r${r}m${m}`,r,m,p:[i,6+bi,j,6+bj]});
+ }));
+ return list;
+}
+function pname(n){return n<6?(data.a[n]||`Pemain A${n+1}`):(data.b[n-6]||`Pemain B${n-5}`)}
+function scheduleView(){
+ const root=$('schedule');root.innerHTML='';
+ if(!data.schedule){root.innerHTML='<div class="hint">Jadwal belum dibuat. Klik tombol di atas.</div>';drawStandings();return}
+ for(let r=0;r<4;r++){
+  const panel=document.createElement('div');panel.className='round';
+  const title=document.createElement('div');title.className='round-title';title.textContent=`ROUND 0${r+1} / COURT ROTATION`;panel.appendChild(title);
+  data.schedule.filter(m=>m.r===r).forEach(m=>{
+   const row=document.createElement('div');row.className='match';
+   const top=document.createElement('div');top.className='match-top';
+   const left=document.createElement('div');left.className='team';left.textContent=pname(m.p[0])+'<>' .replace('<>',' + ')+pname(m.p[1]);
+   const vs=document.createElement('div');vs.className='vs';vs.textContent='VS';
+   const right=document.createElement('div');right.className='team';right.textContent=pname(m.p[2])+' + '+pname(m.p[3]);
+   top.append(left,vs,right);row.appendChild(top);
+   const score=document.createElement('div');score.className='score';let s=data.scores[m.id]||['',''];
+   [0,1].forEach(side=>{let inp=document.createElement('input');inp.type='number';inp.min='0';inp.max='99';inp.inputMode='numeric';inp.placeholder='0';inp.value=s[side];inp.setAttribute('aria-label',`Skor tim ${side+1} ronde ${r+1} match ${m.m+1}`);inp.addEventListener('input',()=>{let cur=data.scores[m.id]||['',''];cur[side]=inp.value;data.scores[m.id]=cur;persist();drawStandings()});score.appendChild(inp);if(side===0){let sep=document.createElement('span');sep.textContent='—';score.appendChild(sep)}});
+   row.appendChild(score);let label=document.createElement('div');label.className='match-label';label.textContent=`MATCH 0${m.m+1}`;row.appendChild(label);panel.appendChild(row);
+  });root.appendChild(panel);
+ }
+ drawStandings();
+}
+function drawStandings(){
+ const body=$('standings');body.innerHTML='';
+ let stats=Array.from({length:12},(_,i)=>({i,name:pname(i),level:i<6?'A':'B',mp:0,w:0,l:0,gf:0,ga:0}));
+ if(data.schedule)data.schedule.forEach(m=>{let s=data.scores[m.id];if(!s||s[0]===''||s[1]===''||!Number.isFinite(+s[0])||!Number.isFinite(+s[1])||+s[0]===+s[1])return;let x=+s[0],y=+s[1];m.p.forEach((idx,k)=>{let p=stats[idx],forUs=k<2?x:y,against=k<2?y:x;p.mp++;p.gf+=forUs;p.ga+=against;if(forUs>against)p.w++;else p.l++})});
+ stats.sort((x,y)=>y.w-x.w||(y.gf-y.ga)-(x.gf-x.ga)||y.gf-x.gf||x.name.localeCompare(y.name));
+ stats.forEach((p,i)=>{let tr=document.createElement('tr');[i+1,p.name,p.level,p.mp,p.w,p.l,p.gf,p.ga,p.gf-p.ga].forEach(v=>{let td=document.createElement('td');td.textContent=v;tr.appendChild(td)});body.appendChild(tr)});
+}
+$('generate').addEventListener('click',()=>{const names=[...data.a,...data.b].map(x=>x.trim().toLowerCase());if(new Set(names).size!==12){say('Nama pemain harus berbeda agar pencatatan skor akurat.');return}data.schedule=createSchedule();data.scores={};persist();scheduleView();say('✓ Jadwal dibuat: 4 ronde, 12 match, partner A-B berganti.');});
+$('clearScores').addEventListener('click',()=>{if(confirm('Reset seluruh skor? Nama pemain dan jadwal tetap.')){data.scores={};persist();scheduleView();say('Skor telah direset.')}});
+$('backup').addEventListener('click',()=>{const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='Krisna_Tenis_Club_Tournament_Vol1_Backup.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);say('Backup JSON berhasil disiapkan.')});
+$('importBtn').addEventListener('click',()=>$('importFile').click());
+$('importFile').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;const reader=new FileReader();reader.onload=()=>{try{const d=JSON.parse(reader.result);if(!Array.isArray(d.a)||!Array.isArray(d.b)||d.a.length!==6||d.b.length!==6)throw Error();data=d;drawNames();scheduleView();persist();say('Data backup berhasil dipulihkan.')}catch(err){say('File backup tidak valid.')}e.target.value=''};reader.readAsText(f)});
+restore();drawNames();scheduleView();
+})();
+</script>
+</body>
+</html>
